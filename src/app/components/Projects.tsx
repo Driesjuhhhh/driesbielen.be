@@ -74,7 +74,7 @@ export function Projects() {
           </div>
           
           <div className="relative mb-4">
-            <div ref={scrollRef} className="overflow-x-auto pt-2 pb-4 -mx-4 px-4">
+            <div ref={scrollRef} className="carousel-scroll overflow-x-auto pt-2 pb-4 -mx-4 px-4">
               <div className="flex gap-6" style={{ width: 'max-content' }}>
               {additionalProjects.map((project, index) => (
                 <button

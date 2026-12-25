@@ -7,6 +7,35 @@ html {
   scroll-padding-top: 8rem;
 }
 
+/* Chrome/Edge/Safari. Setting scrollbar-color/width there would switch these rules off. */
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track { background: transparent; }
+html::-webkit-scrollbar-track { background: #05070f; }
+::-webkit-scrollbar-corner { background: transparent; }
+::-webkit-scrollbar-thumb {
+  min-height: 48px;
+  min-width: 48px;
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background: #334155 padding-box;
+}
+::-webkit-scrollbar-thumb:hover { background-color: #22d3ee; }
+::-webkit-scrollbar-thumb:active { background-color: #67e8f9; }
+
+/* Firefox */
+@supports not selector(::-webkit-scrollbar) {
+  * { scrollbar-width: thin; scrollbar-color: #334155 transparent; }
+  html { scrollbar-width: auto; scrollbar-color: #334155 #05070f; }
+}
+
+/* project carousel: keep the bar in line with the cards */
+.carousel-scroll::-webkit-scrollbar-track {
+  margin-inline: 1rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 6%) padding-box;
+  border: 3px solid transparent;
+}
+
 a:focus-visible {
   outline: 2px solid #22d3ee;
   outline-offset: 5px;

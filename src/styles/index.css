@@ -309,6 +309,9 @@ a:focus-visible {
   box-shadow: 0 0 0 5px rgb(34 211 238 / 15%), 0 0 16px #22d3ee;
 }
 .journey--collapsed #about-timeline {
+  /* a mask clips at the border box: widen it so the dot's ring and glow fit inside */
+  margin: -1.25rem 0 0 -1.25rem;
+  padding: 1.25rem 0 0 1.25rem;
   -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent);
   mask-image: linear-gradient(to bottom, #000 60%, transparent);
 }

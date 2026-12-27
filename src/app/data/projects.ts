@@ -354,7 +354,6 @@ The platform features an interactive map interface that helps users discover the
       'PingPingDing is a mobile app project by Dries Bielen for checking school payment balances, built with Flutter, .NET, Docker, and API integration.',
     image: '/image/pingpingding.png',
     tags: ['Flutter', '.NET', 'Docker', 'API Integration'],
-    github: 'https://github.com/Driesjuhhhh/PingPingDing',
     demo: '',
     duration: 'September - December 2024',
     team: '2 developers',

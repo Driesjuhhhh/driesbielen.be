@@ -97,6 +97,15 @@ export function ProjectDetail({ project }: { project: Project }) {
         </div>
       ))}
 
+      {project.install && (
+        <div className={`${panel} mb-4`}>
+          <h2 className="mb-3 text-xl font-bold tracking-tight text-white">How to install</h2>
+          <ol className="list-decimal space-y-3 pl-5 text-slate-400 marker:text-cyan-400">
+            {project.install.map(step => <li key={step}>{step}</li>)}
+          </ol>
+        </div>
+      )}
+
       {project.features && project.features.length > 0 && (
         <div className={panel}>
           <h2 className="mb-3 text-xl font-bold tracking-tight text-white">Key features</h2>

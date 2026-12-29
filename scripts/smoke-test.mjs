@@ -21,7 +21,7 @@ try {
     const projects = await page.locator('a[href^="/project/"]').evaluateAll(links =>
       links.map(link => ({ href: link.getAttribute('href'), title: link.querySelector('h3').textContent })),
     );
-    assert.equal(projects.length, 13);
+    assert.equal(projects.length, 14);
     const cvLinks = page.locator('a[href*="canva.link"]');
     assert.ok(await cvLinks.count() > 0);
     for (const href of await cvLinks.evaluateAll(links => links.map(link => link.href))) {
@@ -68,7 +68,7 @@ try {
     }
     assert.deepEqual(errors, []);
     await page.close();
-    console.log(`PASS ${width}px: 13 projects, navigation, carousel, CV links, 404, no browser/asset errors`);
+    console.log(`PASS ${width}px: 14 projects, navigation, carousel, CV links, 404, no browser/asset errors`);
   }
   const english = await browser.newPage({ locale: 'en-GB' });
   await english.goto(base);

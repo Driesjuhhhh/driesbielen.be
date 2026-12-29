@@ -1,7 +1,7 @@
 import { Code2, CupSoda, GitBranch, Users } from 'lucide-react';
 
 const stats = [
-  { icon: Code2, number: '13', label: 'Projects completed' },
+  { icon: Code2, number: '14', label: 'Projects completed' },
   { icon: GitBranch, number: '1000+', label: 'Commits this year' },
   { icon: CupSoda, number: '∞', label: 'Cans of Red Bull' },
   { icon: Users, number: '8', label: 'Happy clients' },

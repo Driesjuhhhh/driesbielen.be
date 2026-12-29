@@ -22,6 +22,7 @@ This portfolio includes individual and team projects. The project pages describe
 - [MVC Peer](https://driesbielen.be/project/mvc-peer): Volleyball club website with VolleyScores API integration for standings and match information; Dries's first website.
 - [ShiftManager](https://driesbielen.be/project/shiftmanager): Shift scheduling and contribution points tracking for clubs and organizations.
 - [DRS-Voting](https://driesbielen.be/project/drs-voting): Real-time audience voting app for events, built with Flutter, Appwrite, and Docker.
+- [Live Catcher](https://driesbielen.be/project/live-catcher): Open source Chrome extension that opens Twitch streams when they go live and tracks channel points.
 - [DRS Stream](https://driesbielen.be/project/drs-stream): Remote livestream infrastructure connecting a Raspberry Pi to a homelab using Docker, Tailscale, MediaMTX, and Node.js.
 - [MosselSystem](https://driesbielen.be/project/mosselsystem): Management system for order processing, kitchen workflows, cash register operations, and hall management, originally built for Chiro Wilduraantjes.
 - [PingPingDing](https://driesbielen.be/project/pingpingding): School payment balance app built with Flutter, .NET, Docker, and API integration.

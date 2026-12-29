@@ -14,6 +14,7 @@ export interface Project {
   demo?: string;
   fullDescription?: string;
   features?: string[];
+  install?: string[];
   challenges?: string;
   learnings?: string;
   duration?: string;
@@ -164,6 +165,38 @@ Volunteers can log in, choose their shifts, and check in with friends, creating 
 ];
 
 export const additionalProjects: Project[] = [
+  {
+    slug: 'live-catcher',
+    title: 'Live Catcher',
+    description:
+      'A Chrome extension that opens your favourite Twitch channels as soon as they go live and keeps track of the channel points you earn.',
+    seoDescription:
+      'Live Catcher is an open source Chrome extension by Dries Bielen that opens Twitch streams when they go live and tracks channel points per channel.',
+    image: '/image/live-catcher.jpg',
+    tags: ['JavaScript', 'Chrome Extension', 'Manifest V3', 'HTML', 'CSS'],
+    github: 'https://github.com/Driesjuhhhh/live-catcher',
+    duration: '2026',
+    team: 'Solo Project',
+    role: 'Developer',
+    fullDescription:
+      'Live Catcher watches the Twitch channels you choose. When one goes live it opens the stream in a background tab, grouped with your other streams, and closes it again afterwards. A points overview shows what you earned per channel.',
+    features: [
+      'Opens a tab when a channel goes live and closes it afterwards',
+      'Keeps the stream playing in the background',
+      'Collects the channel points bonus chest automatically',
+      'Points overview per channel with a running total',
+      'Streams grouped in a purple Twitch tab group',
+    ],
+    challenges:
+      'Chrome limits video and sound in background tabs, and Twitch only shows a rounded points balance, so both needed a workaround.',
+    install: [
+      'Download the code from GitHub (Code → Download ZIP) and unzip it.',
+      'Open chrome://extensions in Chrome and turn on Developer mode (top right).',
+      'Click "Load unpacked" and select the unzipped folder.',
+      'Click the Live Catcher icon in the toolbar (it may be behind the puzzle piece) and add a channel.',
+      'Keep the folder where it is: Chrome runs the extension from there.',
+    ],
+  },
   {
     slug: 'openinzichten',
     title: 'OpenInzichten',

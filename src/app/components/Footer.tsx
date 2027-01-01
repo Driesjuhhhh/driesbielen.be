@@ -30,7 +30,7 @@ export function Footer() {
         </address>
 
         <div className="mt-20 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 font-mono text-[10px] uppercase tracking-widest text-slate-500">
-          <p>© 2026 Dries Bielen</p>
+          <p>© {new Date().getFullYear()} Dries Bielen</p>
           <p><span className="text-cyan-400">&lt;/&gt;</span> Built with curiosity.</p>
         </div>
       </div>

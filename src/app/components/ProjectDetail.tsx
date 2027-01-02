@@ -4,21 +4,21 @@ import { faGithub, faLinkedin } from '@fortawesome/free-brands-svg-icons';
 import { faEnvelope, faPhone, faLink as faSolidLink } from '@fortawesome/free-solid-svg-icons';
 import type { Project } from '@/app/data/projects';
 
-const btn = 'inline-flex items-center gap-2 rounded-lg border border-cyan-300/40 bg-cyan-400/10 px-4 py-2 font-mono text-xs uppercase tracking-widest text-cyan-200 transition-colors hover:bg-cyan-400/20';
-const panel = 'rounded-2xl border border-white/10 bg-white/[0.02] p-6';
-const label = 'font-mono text-[10px] sm:text-xs uppercase tracking-widest text-slate-400';
+const btn = 'inline-flex items-center gap-2 rounded-full border border-[#2a3650] px-5 py-2.5 text-sm font-semibold text-slate-50 hover:border-cyan-300';
+const panel = 'bento';
+const label = 'eyebrow';
 
 // Content only: rendered inside the project popup and on the /project/:name page.
 export function ProjectDetail({ project }: { project: Project }) {
   return (
     <div>
       <p className={`mb-4 flex items-center gap-3 ${label}`}>
-        <span className="text-cyan-400">[Project]</span>{project.duration}<span aria-hidden className="h-px w-12 bg-cyan-400/40" />
+        <span className="text-cyan-400">Project</span>{project.duration}
       </p>
-      <h1 className="section-title">{project.title}</h1>
+      <h1 className="section-title font-display">{project.title}</h1>
       <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-400">{project.description}</p>
       <ul className="mt-5 flex flex-wrap gap-2">
-        {project.tags.map(tag => <li key={tag} className="rounded-md border border-white/10 px-2 py-1 font-mono text-[11px] text-slate-300">{tag}</li>)}
+        {project.tags.map(tag => <li key={tag} className="tag">{tag}</li>)}
       </ul>
       <div className="mt-6 flex flex-wrap gap-3">
         {project.github && <a href={project.github} target="_blank" rel="noreferrer" className={btn}><FontAwesomeIcon icon={faGithub} className="h-4 w-4" />View code</a>}

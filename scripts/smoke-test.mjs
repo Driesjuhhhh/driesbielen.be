@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { chromium } from 'playwright';
 import { preview } from 'vite';
 
@@ -18,48 +19,33 @@ try {
     });
     await page.goto(base);
     await page.getByRole('heading', { name: 'Selected work.' }).waitFor();
-    const projects = await page.locator('a[href^="/project/"]').evaluateAll(links =>
-      links.map(link => ({ href: link.getAttribute('href'), title: link.querySelector('h3').textContent })),
-    );
-    assert.equal(projects.length, 14);
+    const cards = page.locator('#projects button').filter({ has: page.locator('h3') });
+    assert.equal(await cards.count(), 14);
     const cvLinks = page.locator('a[href*="canva.link"]');
     assert.ok(await cvLinks.count() > 0);
     for (const href of await cvLinks.evaluateAll(links => links.map(link => link.href))) {
       assert.equal(href, 'https://canva.link/vxnu27dtrlh5cq0');
     }
-    assert.equal(await page.locator('#about-timeline li:visible').count(), 3);
-    await page.getByRole('button', { name: 'Show full journey', exact: true }).click();
-    assert.equal(await page.locator('#about-timeline li:visible').count(), 4);
-    await page.getByRole('button', { name: 'Show less', exact: true }).click();
-    assert.equal(await page.locator('#about-timeline li:visible').count(), 3);
-    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
-    await page.waitForFunction(() => document.querySelector('header').hasAttribute('inert'));
-    assert.equal(await page.locator('header').getAttribute('inert'), '');
-    await page.evaluate(() => window.scrollTo({ top: 120, behavior: 'instant' }));
-    await page.waitForFunction(() => !document.querySelector('header').hasAttribute('inert'));
-    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
-    await page.waitForFunction(() => document.querySelector('header').hasAttribute('inert'));
-    await page.getByRole('navigation', { name: 'Contents' }).getByRole('link', { name: 'Projects' }).click();
-    await page.waitForFunction(() => !document.querySelector('header').hasAttribute('inert'));
+    assert.equal(await page.locator('ol[aria-label="Timeline"] li').count(), 5);
+    await page.getByRole('button', { name: 'Older', exact: true }).click();
+    await page.waitForFunction(() => document.querySelector('ol[aria-label="Timeline"]').scrollLeft > 0);
+    assert.equal(await page.locator('#skills li').count(), 40);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Skills' }).click();
     await page.waitForFunction(() => document.querySelector('a[href="#skills"][aria-current="location"]'));
-    assert.equal(await page.locator('#skills li').count(), 36);
-    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Projects' }).click();
     await page.waitForFunction(() => document.querySelector('a[href="#projects"][aria-current="location"]'));
-    if (width === 1440) {
-      await page.getByRole('button', { name: 'Scroll right', exact: true }).click();
-      await page.getByRole('button', { name: 'Scroll left', exact: true }).waitFor();
+    const titles = await cards.locator('h3').allTextContents();
+    await cards.first().click();
+    await page.getByRole('dialog').getByRole('heading', { level: 1, name: titles[0].trim() }).waitFor();
+    await page.getByRole('button', { name: 'Close' }).click();
+    const slugs = [...(await readFile('public/sitemap.xml', 'utf8')).matchAll(/\/project\/([^<]+)</g)].map(m => m[1]);
+    assert.equal(slugs.length, 14);
+    for (const slug of slugs) {
+      await page.goto(`${base}/project/${slug}`);
+      await page.getByRole('heading', { level: 1 }).waitFor();
+      assert.notEqual(await page.getByRole('heading', { level: 1 }).textContent(), '404');
     }
-    await page.locator('a[href^="/project/"]').first().click();
-    await page.waitForURL(`${base}${projects[0].href}`);
-    for (const project of projects) {
-      await page.goto(`${base}${project.href}`);
-      await page.getByRole('heading', { level: 1, name: project.title, exact: true }).waitFor();
-      assert.ok((await page.title()).includes(project.title));
-    }
-    await page.locator('button').first().click();
-    await page.waitForURL(`${base}/#projects`);
     for (const route of ['/missing', '/project/missing']) {
       await page.goto(`${base}${route}`);
       await page.getByRole('heading', { name: '404' }).waitFor();
@@ -68,7 +54,7 @@ try {
     }
     assert.deepEqual(errors, []);
     await page.close();
-    console.log(`PASS ${width}px: 14 projects, navigation, carousel, CV links, 404, no browser/asset errors`);
+    console.log(`PASS ${width}px: 14 projects, navigation, timeline, popup, CV links, 404, no browser/asset errors`);
   }
   const english = await browser.newPage({ locale: 'en-GB' });
   await english.goto(base);

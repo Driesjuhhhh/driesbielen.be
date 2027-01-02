@@ -70,20 +70,18 @@ const groups = [
 
 export function Skills() {
   return (
-    <section className="viewport-section py-20 md:py-32 px-5 sm:px-8" id="skills" aria-labelledby="skills-title">
+    <section className="px-5 sm:px-8 py-16 md:py-24" id="skills" aria-labelledby="skills-title">
       <div data-aos="fade-up" className="site-content">
         <span id="techstack" className="block" />
-        <SectionHeading id="skills-title" index="02" label="Skills">What I build <span className="accent-text">with.</span></SectionHeading>
-        <div className="border-t border-white/10">
+        <SectionHeading id="skills-title" label="Skills">What I build <span className="accent-text">with.</span></SectionHeading>
+        <div className="grid gap-4 md:grid-cols-2">
           {groups.map(group => (
-            <div key={group.title} className="grid gap-5 border-b border-white/10 py-7 md:grid-cols-[190px_1fr] md:gap-6">
-              <h3 className="flex items-baseline gap-3 text-sm font-medium text-neutral-300">
-                {group.title}<span className="font-mono text-xs text-neutral-600">{group.skills.length}</span>
-              </h3>
-              <ul className="flex flex-wrap gap-2.5">
+            <div key={group.title} className="bento">
+              <h3 className="eyebrow mb-4">{group.title}</h3>
+              <ul className="flex flex-wrap gap-2">
                 {group.skills.map(skill => (
-                  <li key={skill.name} className="group flex items-center gap-2.5 rounded-lg border border-white/10 bg-white/[0.025] px-3 py-2 text-sm text-neutral-300 transition-all hover:-translate-y-0.5 hover:border-cyan-300/40 hover:bg-cyan-300/[0.06] hover:text-white hover:shadow-[0_8px_24px_rgb(34_211_238/0.12)] motion-reduce:transform-none">
-                    <FontAwesomeIcon icon={skill.icon} className="w-4 text-neutral-400 transition-colors group-hover:text-cyan-300" />{skill.name}
+                  <li key={skill.name} className="tag flex items-center gap-2">
+                    <FontAwesomeIcon icon={skill.icon} className="w-3.5 text-cyan-400" />{skill.name}
                   </li>
                 ))}
               </ul>

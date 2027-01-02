@@ -1,4 +1,14 @@
 import { useEffect, useState } from 'react';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faGithub, faLinkedin, faTwitch } from '@fortawesome/free-brands-svg-icons';
+import { faCamera } from '@fortawesome/free-solid-svg-icons';
+
+const socials = [
+  { href: 'https://pictures.driesbielen.be/', label: 'Photography', icon: faCamera },
+  { href: 'https://twitch.tv/driesjuhhhh', label: 'Twitch', icon: faTwitch },
+  { href: 'https://github.com/driesjuhhhh', label: 'GitHub', icon: faGithub },
+  { href: 'https://www.linkedin.com/in/driesbielen/', label: 'LinkedIn', icon: faLinkedin },
+];
 
 export const sections = [
   { id: 'about', label: 'About' },
@@ -8,12 +18,10 @@ export const sections = [
 ];
 
 export function Header() {
-  const [visible, setVisible] = useState(false);
   const [active, setActive] = useState('');
 
   useEffect(() => {
     const updateNavigation = () => {
-      setVisible(window.scrollY > 80);
       const current = sections.find(({ id }) => {
         const bounds = document.getElementById(id)?.getBoundingClientRect();
         return bounds && bounds.top <= window.innerHeight * 0.35 && bounds.bottom > window.innerHeight * 0.35;
@@ -30,16 +38,21 @@ export function Header() {
   }, []);
 
   return (
-    <header inert={!visible} aria-hidden={!visible} className={`site-header px-5 sm:px-8 fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#05070f]/80 text-white backdrop-blur-xl transition-transform duration-300 motion-reduce:transition-none ${visible ? 'translate-y-0' : '-translate-y-full'}`}>
-      <div className="site-content py-4 flex flex-wrap items-center justify-between gap-3">
-        <a href="#home" aria-label="Dries Bielen — home" className="inline-flex items-center py-2"><img src="/brand/logo-white.png" alt="DRS" width="112" height="27" className="h-auto w-28" /></a>
-        <nav aria-label="Main navigation" className="flex w-full sm:w-auto items-center justify-between gap-1 sm:gap-2">
-          {sections.map(({ id, label }, index) => (
-            <a key={id} href={`#${id}`} aria-current={active === id ? 'location' : undefined} className={`rounded-md px-2 sm:px-3 py-2 text-sm transition-colors hover:bg-white/5 hover:text-white ${active === id ? 'bg-white/5 text-white' : 'text-neutral-400'}`}>
-              <span className="mr-1.5 font-mono text-[10px] text-cyan-400">0{index + 1}</span>{label}
-            </a>
+    <header className="sticky top-0 z-50 px-4 pt-4 sm:px-8 sm:pt-6 text-white">
+      <div className="site-content flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-3xl sm:rounded-full border border-[#1c2740] bg-[#0a0f1b]/80 py-2.5 pl-5 sm:pl-7 pr-4 backdrop-blur-xl">
+        <a href="#home" aria-label="Dries Bielen — home" className="inline-flex py-2"><img src="/brand/logo-white.png" alt="DRS" width="92" height="22" className="h-[22px] w-[92px]" /></a>
+        <nav aria-label="Main navigation" className="order-last flex w-full justify-center gap-6 text-sm md:order-none md:w-auto md:gap-7">
+          {sections.map(({ id, label }) => (
+            <a key={id} href={`#${id}`} aria-current={active === id ? 'location' : undefined} className={`py-2.5 hover:text-cyan-200 ${active === id ? 'text-cyan-300' : 'text-slate-300'}`}>{label}</a>
           ))}
         </nav>
+        <div className="flex gap-1.5 sm:gap-2">
+          {socials.map(({ href, label, icon }) => (
+            <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label} className="grid h-10 w-10 place-items-center rounded-full border border-[#2a3650] text-slate-300 hover:border-cyan-300 hover:text-cyan-200">
+              <FontAwesomeIcon icon={icon} />
+            </a>
+          ))}
+        </div>
       </div>
     </header>
   );

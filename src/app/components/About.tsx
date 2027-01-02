@@ -1,59 +1,68 @@
-import { useState } from 'react';
+import { useRef } from 'react';
 import { Stats } from './Stats';
-import { ArrowUpRight, ChevronDown } from 'lucide-react';
-import { SectionHeading } from './SectionHeading';
 
 const timeline = [
   { organisation: 'Faros', role: 'Full Stack Developer', period: 'Nov 2026 — Present', type: 'Work', current: true },
   { organisation: 'Red Bull Gaming Hub', role: 'Volunteer', period: 'Feb 2025 — Present', type: 'Volunteering', current: true, description: 'Co-developing an internal app for volunteers with React and Java.' },
-  { organisation: 'Advantive Belgium', role: 'Junior Microsoft 365 Consultant', period: 'Aug 2026 — Oct 2026', type: 'Work', current: false },
-  { organisation: 'Hogeschool PXL', role: 'Bachelor in Applied Computer Science', period: '2022 — 2026', type: 'Education', current: false, description: 'Application Development · Graduated with distinction.' },
+  { organisation: 'Advantive Belgium', role: 'Junior Microsoft 365 Consultant', period: 'Aug 2026 — Oct 2026', type: 'Work' },
+  { organisation: 'Hogeschool PXL', role: 'Bachelor Applied Computer Science', period: '2022 — 2026', type: 'Education', description: 'Application development, graduated with distinction.' },
+  { organisation: 'Agnetencollege', role: 'Economics & Mathematics', period: '2016 — 2022', type: 'Education' },
 ];
 
 export function About() {
-  const [expanded, setExpanded] = useState(false);
+  const track = useRef<HTMLOListElement>(null);
+  const slide = (direction: number) => {
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    track.current?.scrollBy({ left: direction * 360, behavior: calm ? 'auto' : 'smooth' });
+  };
 
   return (
-    <section className="viewport-section py-16 md:py-24 px-5 sm:px-8" id="about" aria-labelledby="about-title">
-      <div data-aos="fade-up" className="site-content">
-        <div className="grid gap-12 lg:grid-cols-[1fr_1fr] lg:gap-16">
-          <div>
-            <SectionHeading id="about-title" index="01" label="About me">The person behind <span className="accent-text">the code.</span></SectionHeading>
-            <div className="space-y-5 text-base leading-relaxed text-slate-400">
-              <p>I'm Dries, a fullstack developer based in Belgium. I enjoy turning complex problems into practical, user-friendly software — and understanding how all the pieces fit together.</p>
-              <p>From frontend interfaces to backend systems, I like working across the entire stack. I'm currently working as a full stack developer at Faros, building on a background in both software development and Microsoft 365.</p>
-              <p>Outside of work, you'll find me gaming, occasionally <a href="https://twitch.tv/driesjuhhhh" target="_blank" rel="noopener noreferrer" className="text-slate-200 underline decoration-white/25 underline-offset-4 hover:text-cyan-300">streaming</a>, or behind a camera. Photography gives me another way to explore, create and pay attention to the details.</p>
-            </div>
-            <a href="https://pictures.driesbielen.be/" target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex items-center gap-3 py-2 text-sm text-cyan-300 hover:text-cyan-200">See my photography<ArrowUpRight size={16} aria-hidden /></a>
+    <section id="about" aria-labelledby="about-title" className="px-5 sm:px-8">
+      <div className="site-content flex flex-wrap gap-4 py-14">
+        <div className="flex-[1_1_320px] overflow-hidden rounded-3xl border border-[#1c2740]">
+          <img src="/image/dries.jpeg" alt="Dries Bielen" width="886" height="886" className="h-full w-full object-cover aspect-[4/5]" />
+        </div>
+        <div className="flex min-w-0 flex-[2_1_520px] flex-wrap content-stretch gap-4">
+          <div className="bento flex-[1_1_100%]">
+            <p className="eyebrow">About me</p>
+            <h2 id="about-title" className="font-display my-3.5 text-[clamp(20px,2.4vw,32px)]">The person behind <span className="accent-text whitespace-nowrap">the code.</span></h2>
+            <p className="text-slate-400">I'm Dries, a fullstack developer based in Belgium. I enjoy turning complex problems into practical, user-friendly software. Outside of work you'll find me gaming, occasionally <a href="https://twitch.tv/driesjuhhhh" target="_blank" rel="noopener noreferrer" className="text-slate-200 underline underline-offset-4 hover:text-cyan-300">streaming</a>, or behind a camera.</p>
           </div>
+          <div className="bento flex-[1_1_240px]">
+            <p className="eyebrow">Currently</p>
+            <p className="font-display mt-3 text-3xl">Faros</p>
+            <p className="text-cyan-400">Full Stack Developer</p>
+          </div>
+          <div className="bento flex-[1_1_240px]">
+            <p className="eyebrow">Photography</p>
+            <p className="mt-3 text-slate-400">Behind the camera when I'm not coding.</p>
+            <a href="https://pictures.driesbielen.be/" target="_blank" rel="noopener noreferrer" className="mt-1 inline-block py-2 text-[15px] font-semibold text-cyan-400 hover:text-cyan-200">pictures.driesbielen.be ↗</a>
+          </div>
+          <Stats />
+        </div>
+      </div>
 
-          <div>
-            <h3 className="mb-8 flex items-center gap-3 font-mono text-[10px] sm:text-xs uppercase tracking-widest text-slate-400">
-              My journey<span aria-hidden className="h-px w-12 bg-cyan-400/40" />
-              <a href="https://www.linkedin.com/in/driesbielen/" target="_blank" rel="noopener noreferrer" className="ml-auto inline-flex items-center gap-1.5 normal-case tracking-normal text-slate-500 hover:text-white">LinkedIn<ArrowUpRight size={13} aria-hidden /></a>
-            </h3>
-            <div className={`journey ${expanded ? '' : 'journey--collapsed'}`}>
-              <ol id="about-timeline">
-                {timeline.map((item, index) => (
-                  <li key={item.organisation} hidden={!expanded && index >= 3} className={`journey-item ${item.current ? 'journey-item--current' : ''}`}>
-                    <span aria-hidden className="journey-dot" />
-                    <div className="flex flex-wrap items-center gap-3">
-                      <p className="font-mono text-xs text-slate-400">{item.period}</p>
-                      <span className="rounded-full border border-white/15 px-2.5 py-0.5 text-[11px] text-slate-400">{item.type}</span>
-                    </div>
-                    <h4 className="mt-2 text-3xl sm:text-4xl font-bold tracking-[-0.05em] text-white">{item.organisation}</h4>
-                    <p className={`mt-1 text-lg ${item.current ? 'text-cyan-300' : 'text-slate-300'}`}>{item.role}</p>
-                    {item.description && <p className="mt-3 max-w-lg text-sm leading-relaxed text-slate-400">{item.description}</p>}
-                  </li>
-                ))}
-              </ol>
-              <button type="button" aria-expanded={expanded} aria-controls="about-timeline" onClick={() => setExpanded(!expanded)} className="journey-toggle">
-                {expanded ? 'Show less' : 'Show full journey'}<ChevronDown size={15} aria-hidden className={`transition-transform motion-reduce:transition-none ${expanded ? 'rotate-180' : ''}`} />
-              </button>
-            </div>
+      <div className="site-content pt-10 pb-6">
+        <div className="mb-7 flex flex-wrap items-center justify-between gap-3">
+          <h2 className="section-title font-display">My <span className="accent-text">journey.</span></h2>
+          <div className="flex items-center gap-2.5">
+            <a href="https://www.linkedin.com/in/driesbielen/" target="_blank" rel="noopener noreferrer" className="mr-3 text-cyan-400 hover:text-cyan-200">LinkedIn ↗</a>
+            <button type="button" aria-label="Newer" onClick={() => slide(-1)} className="round-button">←</button>
+            <button type="button" aria-label="Older" onClick={() => slide(1)} className="round-button">→</button>
           </div>
         </div>
-        <Stats />
+        <ol ref={track} tabIndex={0} aria-label="Timeline" className="timeline pb-3">
+          {timeline.map(item => (
+            <li key={item.organisation} className="relative flex-[0_0_min(360px,85%)] snap-start pt-[34px] pr-8">
+              <span aria-hidden className="absolute inset-x-0 top-[7px] h-0.5 bg-[#263148]" />
+              <span aria-hidden className={`absolute top-0 left-0 h-4 w-4 rounded-full border-[3px] bg-[#05070f] ${item.current ? 'border-cyan-400' : 'border-slate-600'}`} />
+              <div className="eyebrow !normal-case flex flex-wrap items-center gap-3">{item.period}<span className="rounded-full border border-[#263148] px-2.5">{item.type}</span></div>
+              <h3 className="mt-2.5 text-2xl font-bold leading-tight text-slate-50">{item.organisation}</h3>
+              <p className="text-cyan-400">{item.role}</p>
+              {item.description && <p className="mt-2 text-sm text-slate-400">{item.description}</p>}
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );
